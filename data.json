@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-06T11:38:49-07:00",
-  "updated_human": "Dec 06, 2026 \u00b7 11:38 AM MST",
+  "updated_at": "2026-12-06T11:43:52-07:00",
+  "updated_human": "Dec 06, 2026 \u00b7 11:43 AM MST",
   "cluster": {
     "name": "SFU Solar (cs-venus-12)",
     "gpus": "2\u00d7 NVIDIA RTX A6000 (48 GB)",
@@ -51,7 +51,7 @@
         "id": "510962",
         "name": "astra-features",
         "state": "R",
-        "elapsed": "6:51",
+        "elapsed": "11:54",
         "node": "cs-venus-12",
         "reason": "cs-venus-12"
       },
@@ -59,7 +59,7 @@
         "id": "510950",
         "name": "wsp-baseline",
         "state": "R",
-        "elapsed": "38:41",
+        "elapsed": "43:44",
         "node": "cs-venus-12",
         "reason": "cs-venus-12"
       }
@@ -87,7 +87,7 @@
       "name": "GPT-6.2-Astra",
       "role": "Closed-form Ridge Head + Layer-45 Causal Ablations",
       "color": "blue",
-      "status": "Running on GPU (astra-features, 6:51)",
+      "status": "Running on GPU (astra-features, 11:54)",
       "done": false
     },
     {
