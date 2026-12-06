@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-06T15:40:24-07:00",
-  "updated_human": "Dec 06, 2026 \u00b7 03:40 PM MST",
+  "updated_at": "2026-12-06T15:50:28-07:00",
+  "updated_human": "Dec 06, 2026 \u00b7 03:50 PM MST",
   "cluster": {
     "name": "SFU Solar (cs-venus-12)",
     "gpus": "2\u00d7 NVIDIA RTX A6000 (48 GB)",
@@ -43,7 +43,7 @@
         "id": "511069",
         "name": "fable5-A",
         "state": "R",
-        "elapsed": "3:26",
+        "elapsed": "13:30",
         "node": "cs-venus-12",
         "reason": "cs-venus-12"
       },
@@ -51,7 +51,7 @@
         "id": "511052",
         "name": "astraMerge",
         "state": "R",
-        "elapsed": "8:02",
+        "elapsed": "18:06",
         "node": "cs-venus-12",
         "reason": "cs-venus-12"
       }
