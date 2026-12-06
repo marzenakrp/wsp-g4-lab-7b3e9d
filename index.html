@@ -7,25 +7,25 @@
   <title>Gemma 4 12B Weight-Space Programming · Live Monitor &amp; Lab Dispatches</title>
   <style>
     :root {
-      --bg: #f7f6f2;
+      --bg: #f5f4f0;
       --surface: #ffffff;
-      --surface-alt: #f1efe9;
-      --border: #e4e0d8;
-      --ink: #161a22;
-      --muted: #5b6370;
-      --faint: #8a929e;
-      --blue: #2563eb;
-      --blue-soft: #eff6ff;
-      --emerald: #059669;
-      --emerald-soft: #ecfdf5;
-      --amber: #b45309;
-      --amber-soft: #fffbeb;
-      --rose: #be123c;
-      --rose-soft: #fff1f2;
-      --slate: #475569;
-      --slate-soft: #f1f5f9;
+      --surface-alt: #eceae3;
+      --border: #c8c4b8;
+      --border-soft: #dfdcd2;
+      --ink: #000000;
+      --ink-2: #111827;
+      --blue: #1d4ed8;
+      --blue-soft: #dbeafe;
+      --emerald: #047857;
+      --emerald-soft: #d1fae5;
+      --amber: #92400e;
+      --amber-soft: #fef3c7;
+      --rose: #9f1239;
+      --rose-soft: #ffe4e6;
+      --slate: #0f172a;
+      --slate-soft: #e2e8f0;
       --radius: 12px;
-      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.03);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.04);
     }
     * { box-sizing: border-box; }
     body {
@@ -44,12 +44,11 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(247, 246, 242, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      background: #ffffff;
+      border-bottom: 2px solid var(--ink);
     }
     .header-inner {
-      max-width: 1260px;
+      max-width: 1320px;
       margin: 0 auto;
       padding: 14px 20px;
       display: flex;
@@ -68,24 +67,26 @@
       height: 10px;
       border-radius: 50%;
       background: var(--emerald);
-      box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.5);
+      box-shadow: 0 0 0 0 rgba(4, 120, 87, 0.5);
       animation: pulse 2s infinite;
       flex-shrink: 0;
     }
     @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.45); }
-      70% { box-shadow: 0 0 0 8px rgba(5, 150, 105, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(4, 120, 87, 0.45); }
+      70% { box-shadow: 0 0 0 8px rgba(4, 120, 87, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(4, 120, 87, 0); }
     }
     h1 {
       margin: 0;
-      font-size: 1.08rem;
-      font-weight: 700;
+      font-size: 1.12rem;
+      font-weight: 800;
       letter-spacing: -0.02em;
+      color: var(--ink);
     }
     .subtitle {
-      font-size: 0.8rem;
-      color: var(--muted);
+      font-size: 0.82rem;
+      color: var(--ink-2);
+      font-weight: 500;
     }
     .header-controls {
       display: flex;
@@ -93,7 +94,7 @@
       gap: 10px;
       flex-wrap: wrap;
       font-size: 0.8rem;
-      color: var(--muted);
+      color: var(--ink);
     }
     .pill {
       display: inline-flex;
@@ -101,25 +102,27 @@
       gap: 6px;
       padding: 4px 10px;
       border-radius: 999px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--ink);
       background: var(--surface);
-      font-size: 0.76rem;
-      font-weight: 500;
+      color: var(--ink);
+      font-size: 0.77rem;
+      font-weight: 600;
     }
-    button.btn {
+    button.btn, select.sel {
       cursor: pointer;
-      border: 1px solid var(--border);
+      border: 1px solid var(--ink);
       background: var(--surface);
       color: var(--ink);
       padding: 5px 11px;
       border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      transition: background 0.15s, border-color 0.15s;
+      font-size: 0.79rem;
+      font-weight: 700;
+      transition: background 0.15s;
     }
-    button.btn:hover { background: var(--surface-alt); border-color: #cfc9bd; }
+    button.btn:hover { background: var(--surface-alt); }
+
     main {
-      max-width: 1260px;
+      max-width: 1320px;
       margin: 0 auto;
       padding: 22px 20px 48px;
     }
@@ -137,30 +140,32 @@
       box-shadow: var(--shadow);
     }
     .kpi-label {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+      font-weight: 700;
     }
     .kpi-val {
       margin-top: 6px;
-      font-size: 1.7rem;
-      font-weight: 700;
+      font-size: 1.72rem;
+      font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.15;
+      color: var(--ink);
     }
     .kpi-sub {
       margin-top: 5px;
-      font-size: 0.78rem;
-      color: var(--muted);
+      font-size: 0.8rem;
+      color: var(--ink-2);
     }
-    .delta-good { color: var(--emerald); font-weight: 600; }
-    .delta-warn { color: var(--amber); font-weight: 600; }
+    .delta-good { color: var(--emerald); font-weight: 700; }
+    .delta-bad { color: var(--rose); font-weight: 700; }
+    .delta-warn { color: var(--amber); font-weight: 700; }
 
     .layout {
       display: grid;
-      grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
+      grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr);
       gap: 20px;
       align-items: start;
     }
@@ -181,12 +186,19 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
+      background: #faf9f6;
     }
     .card-title {
       margin: 0;
-      font-size: 0.94rem;
-      font-weight: 700;
+      font-size: 0.98rem;
+      font-weight: 800;
       letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .card-meta {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-2);
     }
     .card-body { padding: 16px 18px; }
 
@@ -195,71 +207,82 @@
       background: var(--surface-alt);
       padding: 3px;
       border-radius: 9px;
-      gap: 2px;
+      gap: 3px;
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
     }
     .tab {
       border: none;
       background: transparent;
-      color: var(--muted);
+      color: var(--ink);
       font-size: 0.78rem;
-      font-weight: 600;
+      font-weight: 700;
       padding: 5px 11px;
       border-radius: 7px;
       cursor: pointer;
     }
     .tab.active {
-      background: var(--surface);
-      color: var(--ink);
-      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+      background: var(--ink);
+      color: #ffffff;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.83rem;
+      font-size: 0.84rem;
+      color: var(--ink);
     }
     th {
       text-align: left;
-      font-size: 0.71rem;
+      font-size: 0.73rem;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      font-weight: 600;
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      font-weight: 800;
+      padding: 9px 10px;
+      border-bottom: 2px solid var(--ink);
       white-space: nowrap;
+      background: #faf9f6;
     }
     th.num, td.num { text-align: right; }
     td {
-      padding: 10px 10px;
-      border-bottom: 1px solid #f0ede6;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border-soft);
       vertical-align: middle;
+      color: var(--ink);
     }
     tr:last-child td { border-bottom: none; }
+    tr.row-highlight td { background: #eff6ff; font-weight: 600; }
+    tr.row-warn td { background: #fff1f2; }
     .table-wrap { overflow-x: auto; }
+    .sub-line {
+      font-size: 0.75rem;
+      color: var(--ink-2);
+      font-weight: 500;
+    }
 
     .badge {
       display: inline-block;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 6px;
-      font-size: 0.69rem;
-      font-weight: 700;
+      font-size: 0.71rem;
+      font-weight: 800;
       letter-spacing: 0.03em;
       text-transform: uppercase;
     }
-    .b-baseline { background: var(--slate-soft); color: var(--slate); }
-    .b-astra { background: var(--blue-soft); color: var(--blue); }
-    .b-fable { background: var(--emerald-soft); color: var(--emerald); }
-    .b-breakthrough { background: var(--emerald-soft); color: var(--emerald); }
-    .b-mechanistic { background: var(--blue-soft); color: var(--blue); }
-    .b-evaluation { background: var(--amber-soft); color: var(--amber); }
-    .b-result { background: #f3e8ff; color: #7e22ce; }
-    .b-setup { background: var(--slate-soft); color: var(--slate); }
+    .b-baseline { background: var(--slate-soft); color: var(--ink); border: 1px solid #94a3b8; }
+    .b-astra { background: var(--blue-soft); color: var(--blue); border: 1px solid #93c5fd; }
+    .b-fable { background: var(--emerald-soft); color: var(--emerald); border: 1px solid #6ee7b7; }
+    .b-breakthrough { background: var(--emerald-soft); color: var(--emerald); border: 1px solid #6ee7b7; }
+    .b-mechanistic { background: var(--blue-soft); color: var(--blue); border: 1px solid #93c5fd; }
+    .b-evaluation { background: var(--amber-soft); color: var(--amber); border: 1px solid #fcd34d; }
+    .b-result { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+    .b-setup { background: var(--slate-soft); color: var(--ink); border: 1px solid #94a3b8; }
 
     .bar-track {
-      width: 82px;
-      height: 6px;
-      background: #ece9e1;
+      width: 72px;
+      height: 7px;
+      background: #d6d3cb;
       border-radius: 999px;
       display: inline-block;
       vertical-align: middle;
@@ -272,7 +295,7 @@
       background: var(--blue);
     }
     .bar-fill.emerald { background: var(--emerald); }
-    .bar-fill.slate { background: #94a3b8; }
+    .bar-fill.slate { background: var(--ink); }
     .bar-fill.rose { background: var(--rose); }
 
     .agent-grid {
@@ -285,19 +308,20 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 12px 13px;
-      background: var(--bg);
+      background: #faf9f6;
     }
-    .agent-name { font-weight: 700; font-size: 0.86rem; }
-    .agent-role { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+    .agent-name { font-weight: 800; font-size: 0.88rem; color: var(--ink); }
+    .agent-role { font-size: 0.77rem; color: var(--ink-2); margin-top: 3px; }
     .agent-status {
       margin-top: 8px;
-      font-size: 0.76rem;
-      font-weight: 600;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
       display: flex;
       align-items: center;
       gap: 6px;
     }
-    .dot-sm { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .dot-sm { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
     .dot-emerald { background: var(--emerald); }
     .dot-blue { background: var(--blue); }
     .dot-amber { background: #d97706; }
@@ -311,45 +335,44 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 13px 14px;
-      background: #fcfbf8;
+      background: #faf9f6;
     }
     .mech-stat {
       margin: 6px 0 4px;
-      font-size: 1.02rem;
-      font-weight: 700;
+      font-size: 1.05rem;
+      font-weight: 800;
       color: var(--ink);
     }
-    .mech-title { font-size: 0.83rem; font-weight: 700; line-height: 1.35; }
-    .mech-desc { font-size: 0.77rem; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+    .mech-title { font-size: 0.85rem; font-weight: 800; line-height: 1.35; color: var(--ink); }
+    .mech-desc { font-size: 0.8rem; color: var(--ink-2); margin-top: 6px; line-height: 1.48; }
 
     .filter-row {
       display: flex;
       gap: 5px;
       flex-wrap: wrap;
+      align-items: center;
     }
     .chip {
-      border: 1px solid var(--border);
+      border: 1px solid var(--ink);
       background: var(--surface);
-      color: var(--muted);
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 3px 8px;
+      color: var(--ink);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
       border-radius: 999px;
       cursor: pointer;
     }
     .chip.active {
       background: var(--ink);
-      color: #fff;
-      border-color: var(--ink);
+      color: #ffffff;
     }
     .dispatch-list {
       display: flex;
       flex-direction: column;
-      divide-y: 1px solid var(--border);
     }
     .dispatch {
       padding: 14px 18px;
-      border-bottom: 1px solid #f0ede6;
+      border-bottom: 1px solid var(--border-soft);
     }
     .dispatch:last-child { border-bottom: none; }
     .dispatch-meta {
@@ -359,33 +382,45 @@
       gap: 8px;
       margin-bottom: 5px;
     }
-    .dispatch-time { font-size: 0.72rem; color: var(--faint); }
+    .dispatch-time { font-size: 0.75rem; color: var(--ink-2); font-weight: 600; }
     .dispatch-title {
       margin: 0 0 5px;
-      font-size: 0.88rem;
-      font-weight: 700;
+      font-size: 0.9rem;
+      font-weight: 800;
       line-height: 1.35;
+      color: var(--ink);
     }
     .dispatch-body {
       margin: 0;
-      font-size: 0.8rem;
-      color: var(--muted);
+      font-size: 0.83rem;
+      color: var(--ink-2);
       line-height: 1.5;
     }
     .note-box {
-      padding: 10px 12px;
+      padding: 11px 13px;
       border-radius: 8px;
       background: var(--surface-alt);
-      font-size: 0.77rem;
-      color: var(--muted);
-      margin-top: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--ink);
+      margin-top: 12px;
+      line-height: 1.45;
+    }
+    .sub-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
     }
     footer {
-      max-width: 1260px;
+      max-width: 1320px;
       margin: 0 auto;
       padding: 0 20px 36px;
-      font-size: 0.75rem;
-      color: var(--faint);
+      font-size: 0.78rem;
+      color: var(--ink);
+      font-weight: 600;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
@@ -424,22 +459,38 @@
       <div class="stack">
         <section class="card">
           <div class="card-header">
-            <h2 class="card-title">Live Experiment Leaderboard</h2>
-            <div class="tabs">
-              <button class="tab active" data-tab="dev" type="button">Dev Holdout (4k unseen clusters)</button>
-              <button class="tab" data-tab="test" type="button">Frozen Test Suite (7 sets)</button>
+            <h2 class="card-title">Live Experiment Leaderboard (Balanced Accuracy &amp; AUROC)</h2>
+            <div class="tabs" id="leaderTabs">
+              <button class="tab active" data-tab="test" type="button">Frozen Test Suite (7 sets)</button>
+              <button class="tab" data-tab="dev" type="button">Dev Holdout (4k unseen clusters)</button>
             </div>
           </div>
           <div class="card-body">
-            <div id="tabDev"></div>
-            <div id="tabTest" style="display:none"></div>
+            <div id="tabTest"></div>
+            <div id="tabDev" style="display:none"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Baseline Test-Set Deep Dive (BA by Test Set, Language, Length &amp; Model)</h2>
+            <div class="tabs" id="bdTabs">
+              <button class="tab active" data-bd="summary" type="button">By Test Set</button>
+              <button class="tab" data-bd="lang" type="button">By Language</button>
+              <button class="tab" data-bd="length" type="button">By Length</button>
+              <button class="tab" data-bd="gen" type="button">By Translator / Model</button>
+              <button class="tab" data-bd="colm" type="button">COLM 100/300/600w Grid</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div id="bdContent">Loading detailed breakdown…</div>
           </div>
         </section>
 
         <section class="card">
           <div class="card-header">
             <h2 class="card-title">Solar Compute &amp; Agent Pipeline</h2>
-            <span class="mono" style="font-size:0.75rem;color:var(--muted)" id="clusterSummary">cs-venus-12 · 2× RTX A6000</span>
+            <span class="mono card-meta" id="clusterSummary">cs-venus-12 · 2× RTX A6000</span>
           </div>
           <div class="card-body">
             <div class="agent-grid" id="agentGrid"></div>
@@ -450,7 +501,7 @@
         <section class="card">
           <div class="card-header">
             <h2 class="card-title">Weight-Space Mechanistic Discoveries</h2>
-            <span style="font-size:0.75rem;color:var(--muted)">Direct parameter reading + activation geometry</span>
+            <span class="card-meta">Direct parameter reading + activation geometry</span>
           </div>
           <div class="card-body">
             <div class="mech-grid" id="mechGrid"></div>
@@ -483,10 +534,24 @@
 
   <script>
     let latestData = null;
+    let breakdownData = null;
     let activeTag = "ALL";
+    let activeBdTab = "summary";
+    let activeBdDs = "test_testB_strat";
     let countdown = 60;
 
-    const fmtPct = (v) => (v == null ? "—" : (v * 100).toFixed(2) + "%");
+    const DS_LABELS = {
+      test_wmt23fix: "WMT23-fix (News/General, 6 langs)",
+      test_testB_strat: "Test B Stratified (1109 Fixed Test, 56 langs)",
+      test_heldext_strat: "Held-Out Ext (BOUQuET + WMT25, 34 langs)",
+      test_lait_strat: "LAIT Literary OOD (Into-English, 20 systems)",
+      test_colmcat: "COLM-cat (100/300/600w × 7 translators)",
+      test_colm18chk: "COLM-18 Check (dgt-es + smol-sw chunks)",
+      val_hold_4k: "Val Holdout (4k unseen-cluster dev holdout)"
+    };
+
+    const fmtPct = (v) => (v == null ? "—" : (v * 100).toFixed(1) + "%");
+    const fmtPct2 = (v) => (v == null ? "—" : (v * 100).toFixed(2) + "%");
     const fmtNum = (v, d = 4) => (v == null ? "—" : Number(v).toFixed(d));
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 
@@ -529,8 +594,8 @@
         },
         {
           label: "Blank-Line HT Flip Rate",
-          val: fmtPct(k.best_bl_flip),
-          sub: `<span class="delta-good">Down from ${fmtPct(k.base_bl_flip)}</span> on \\n\\n stress test`
+          val: fmtPct2(k.best_bl_flip),
+          sub: `<span class="delta-good">Down from ${fmtPct2(k.base_bl_flip)}</span> on \\n\\n stress test`
         },
         {
           label: "Best Balanced Log Loss",
@@ -561,34 +626,34 @@
               <tr>
                 <th>Model / WSP Edit</th>
                 <th>Track</th>
-                <th class="num">AUROC ↑</th>
                 <th class="num">BA@0.5 ↑</th>
-                <th class="num">HT FPR@0.5 ↓</th>
                 <th class="num">BA@5%-FPR ↑</th>
+                <th class="num">AUROC ↑</th>
+                <th class="num">HT FPR@0.5 ↓</th>
                 <th class="num">BLL ↓</th>
                 <th class="num">\\n\\n Flips ↓</th>
               </tr>
             </thead>
             <tbody>
               ${rows.map(r => {
-                const aucPct = r.auroc ? Math.max(0, Math.min(100, (r.auroc - 0.80) / 0.15 * 100)) : 0;
+                const baPct = r.ba05 ? Math.max(0, Math.min(100, (r.ba05 - 0.65) / 0.30 * 100)) : 0;
                 const flipGood = r.bl_flip != null && r.bl_flip < 0.05;
                 return `
                   <tr>
                     <td>
-                      <div style="font-weight:600">${esc(r.label)}</div>
-                      <div style="font-size:0.72rem;color:var(--faint)">${esc(r.stage)}</div>
+                      <div style="font-weight:700">${esc(r.label)}</div>
+                      <div class="sub-line">${esc(r.stage)}</div>
                     </td>
                     <td><span class="badge ${badgeClass(r.agent)}">${esc(r.agent)}</span></td>
                     <td class="num mono">
-                      <span class="bar-track"><span class="bar-fill ${barColor(r.agent)}" style="width:${aucPct.toFixed(0)}%"></span></span>
-                      <strong>${fmtNum(r.auroc, 4)}</strong>
+                      <span class="bar-track"><span class="bar-fill ${barColor(r.agent)}" style="width:${baPct.toFixed(0)}%"></span></span>
+                      <strong>${fmtPct2(r.ba05)}</strong>
                     </td>
-                    <td class="num mono">${fmtPct(r.ba05)}</td>
-                    <td class="num mono">${fmtPct(r.fpr05)}</td>
-                    <td class="num mono">${fmtPct(r.ba_fpr05)}</td>
+                    <td class="num mono"><strong>${fmtPct2(r.ba_fpr05)}</strong></td>
+                    <td class="num mono">${fmtNum(r.auroc, 4)}</td>
+                    <td class="num mono">${fmtPct2(r.fpr05)}</td>
                     <td class="num mono">${fmtNum(r.bll, 4)}</td>
-                    <td class="num mono ${flipGood ? 'delta-good' : ''}">${fmtPct(r.bl_flip)}</td>
+                    <td class="num mono ${flipGood ? 'delta-good' : ''}"><strong>${fmtPct2(r.bl_flip)}</strong></td>
                   </tr>
                 `;
               }).join("")}
@@ -596,7 +661,7 @@
           </table>
         </div>
         <div class="note-box">
-          <strong>Strict isolation:</strong> All development &amp; weight solving uses <code>val_dev_4k</code> only.
+          <strong>Strict isolation:</strong> All development &amp; closed-form weight solving uses <code>val_dev_4k</code> only.
           <code>val_hold_4k</code> is 4,000 cluster-disjoint documents held out for internal sanity checks.
           Frozen test sets are untouched until each agent locks its final <code>adapter.safetensors</code>.
         </div>
@@ -613,9 +678,10 @@
         { key: "test_heldext_strat", label: "Held-Out Ext (BOUQuET + WMT25, 3,000 docs)", type: "ds" },
         { key: "heldext_unseen", label: "↳ Unseen Generators (Grok-4.7 & GLM-5.3)", type: "sub" },
         { key: "test_lait_strat", label: "LAIT Literary OOD (435 HT + 1,600 MT)", type: "ds" },
-        { key: "colmcat_strong", label: "COLM-cat Strong Frontier MT (100/300/600w)", type: "sub" },
-        { key: "colmcat_small", label: "COLM-cat Small / NMT (Qwen2.5, Llama3.1, NLLB)", type: "sub" },
-        { key: "test_colm18chk", label: "COLM-18 Check (1,032 docs)", type: "ds" },
+        { key: "test_colmcat", label: "COLM-cat Overall (All 7 models, 4,448 docs)", type: "ds" },
+        { key: "colmcat_strong", label: "↳ COLM-cat Strong Frontier LLMs (GPT-5, Opus-4, Gemini-2.5-Pro)", type: "sub" },
+        { key: "colmcat_small", label: "↳ COLM-cat Small LLMs / NMT (Llama-3.1-8B, Qwen2.5-3B, Gemma2-9B, NLLB)", type: "sub" },
+        { key: "test_colm18chk", label: "COLM-18 Check (dgt-es + smol-sw, 1,032 docs)", type: "ds" },
         { key: "test_wmt23_bl", label: "Held-Out WMT23 Blank-Line Flip Rate ↓", type: "flip" },
       ];
 
@@ -629,26 +695,27 @@
           <table>
             <thead>
               <tr>
-                <th>Frozen Benchmark</th>
+                <th>Frozen Test Benchmark</th>
                 ${modelKeys.map(k => `<th class="num">${esc(k)}<br><span class="badge ${badgeClass(models[k].agent)}">${models[k].complete ? 'final' : 'live'}</span></th>`).join("")}
               </tr>
             </thead>
             <tbody>
               ${specs.map(s => `
                 <tr>
-                  <td style="font-weight:${s.type==='sub'?'400':'600'};color:${s.type==='sub'?'var(--muted)':'var(--ink)'}">${esc(s.label)}</td>
+                  <td style="font-weight:${s.type==='sub'?'600':'800'}">${esc(s.label)}</td>
                   ${modelKeys.map(k => {
                     const m = models[k];
                     if (s.type === "flip") {
                       const fl = (m.flips || {})[s.key];
-                      if (!fl || fl.flip_rate == null) return `<td class="num mono" style="color:var(--faint)">pending</td>`;
-                      return `<td class="num mono"><strong>${fmtPct(fl.flip_rate)}</strong><div style="font-size:0.7rem;color:var(--faint)">Δz ${fl.mean_delta_logit >= 0 ? '+' : ''}${fmtNum(fl.mean_delta_logit, 2)}</div></td>`;
+                      if (!fl || fl.flip_rate == null) return `<td class="num mono">pending</td>`;
+                      return `<td class="num mono"><strong>${fmtPct(fl.flip_rate)}</strong><div class="sub-line">Δz ${fl.mean_delta_logit >= 0 ? '+' : ''}${fmtNum(fl.mean_delta_logit, 2)}</div></td>`;
                     }
                     const obj = s.type === "ds" ? (m.datasets || {})[s.key] : (m.subgroups || {})[s.key];
-                    if (!obj || obj.auroc == null) return `<td class="num mono" style="color:var(--faint)">pending</td>`;
-                    const ba = obj.at_05 ? fmtPct(obj.at_05.ba) : "—";
+                    if (!obj || obj.auroc == null) return `<td class="num mono">pending</td>`;
+                    const ba05 = obj.at_05 ? fmtPct(obj.at_05.ba) : "—";
+                    const ba5 = obj.at_val_fpr05 ? fmtPct(obj.at_val_fpr05.ba) : null;
                     const fpr = obj.at_05 && obj.at_05.fpr != null ? fmtPct(obj.at_05.fpr) : null;
-                    return `<td class="num mono"><strong>${fmtNum(obj.auroc, 4)}</strong><div style="font-size:0.7rem;color:var(--faint)">BA ${ba}${fpr ? ' · FPR ' + fpr : ''}</div></td>`;
+                    return `<td class="num mono"><strong>BA ${ba05}</strong><div class="sub-line">AUROC ${fmtNum(obj.auroc, 4)}${ba5 ? ' · BA@5% ' + ba5 : ''}${fpr ? ' · FPR ' + fpr : ''}</div></td>`;
                   }).join("")}
                 </tr>
               `).join("")}
@@ -656,11 +723,192 @@
           </table>
         </div>
         <div class="note-box">
-          Cells show <strong>AUROC</strong> on top and <strong>BA@0.5 · HT FPR@0.5</strong> below.
-          Astra and Fable columns appear automatically once each agent completes its single locked <code>--sets all</code> evaluation.
+          <strong>Primary metric shown in bold: Balanced Accuracy at 0.5 (BA@0.5)</strong>, with AUROC, BA at the val 5%-FPR line, and HT FPR@0.5 right beneath.
+          Astra and Fable columns populate automatically as soon as their locked evaluations finish.
         </div>
       `;
       document.getElementById("tabTest").innerHTML = html;
+    }
+
+    function renderBreakdown() {
+      const box = document.getElementById("bdContent");
+      if (!breakdownData) {
+        box.innerHTML = `<div class="note-box">Detailed breakdown data not loaded yet.</div>`;
+        return;
+      }
+      const dsMap = breakdownData.datasets || {};
+      const dsOrder = ["test_wmt23fix", "test_testB_strat", "test_heldext_strat", "test_lait_strat", "test_colmcat", "test_colm18chk", "val_hold_4k"];
+
+      if (activeBdTab === "summary") {
+        box.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Benchmark (base_s17)</th>
+                  <th class="num">N (HT / MT)</th>
+                  <th class="num">BA@0.5 ↑</th>
+                  <th class="num">BA@5%-FPR ↑</th>
+                  <th class="num">HT FPR@0.5 ↓</th>
+                  <th class="num">MT Rec@0.5 ↑</th>
+                  <th class="num">AUROC ↑</th>
+                  <th class="num">BLL ↓</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${dsOrder.filter(k => dsMap[k]).map(k => {
+                  const o = dsMap[k].overall_05;
+                  const f = dsMap[k].overall_fpr05;
+                  const warn = o.ba < 0.65 ? "row-warn" : (o.ba >= 0.85 ? "row-highlight" : "");
+                  return `
+                    <tr class="${warn}">
+                      <td><strong>${esc(DS_LABELS[k] || k)}</strong></td>
+                      <td class="num mono">${o.n} (${o.n_ht}/${o.n_mt})</td>
+                      <td class="num mono"><strong>${fmtPct(o.ba)}</strong></td>
+                      <td class="num mono"><strong>${fmtPct(f.ba)}</strong></td>
+                      <td class="num mono">${fmtPct(o.fpr)}</td>
+                      <td class="num mono">${fmtPct(o.rec)}</td>
+                      <td class="num mono">${fmtNum(o.auroc, 4)}</td>
+                      <td class="num mono">${fmtNum(o.bll, 3)}</td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+          <div class="note-box">
+            <strong>Key takeaway:</strong> Baseline <code>base_s17</code> gets <strong>85.7%–89.4% BA</strong> on WMT23 &amp; Test B and <strong>85.0% BA@5%-FPR</strong> on literary LAIT,
+            but drops to <strong>70.2% BA</strong> on short multi-language Held-Out Ext (42.3% HT FPR) and <strong>59.1%–60.6% BA</strong> on COLM—almost entirely because small open LLMs (Llama-3.1-8B, Qwen2.5-3B) score <em>below</em> human baseline!
+          </div>
+        `;
+        return;
+      }
+
+      if (activeBdTab === "colm") {
+        const grid = (dsMap.test_colmcat || {}).colmcat_grid || {};
+        const lengths = [
+          { tag: "colmcat100", label: "~100 words" },
+          { tag: "colmcat300", label: "~300 words" },
+          { tag: "colmcat600", label: "~600 words" }
+        ];
+        const models = [
+          { key: "strong", label: "ALL Strong Frontier LLMs (GPT-5, Opus-4, Gemini-2.5-Pro)", hi: true },
+          { key: "_gpt-5", label: "↳ GPT-5" },
+          { key: "_gemini-2.5-pro", label: "↳ Gemini 2.5 Pro" },
+          { key: "_claude-opus-4", label: "↳ Claude Opus 4" },
+          { key: "small", label: "ALL Small LLMs / NMT (Llama3.1, Qwen2.5, Gemma2, NLLB)", warn: true },
+          { key: "_nllb-200-3.3b", label: "↳ NLLB-200-3.3B (classical NMT)" },
+          { key: "_gemma-2-9b", label: "↳ Gemma-2-9B" },
+          { key: "_qwen2.5-3b", label: "↳ Qwen2.5-3B (anti-correlated!)", warn: true },
+          { key: "_llama-3.1-8b", label: "↳ Llama-3.1-8B (anti-correlated!)", warn: true },
+          { key: "ALL", label: "COLM-cat Pooled (All 7 translators)" }
+        ];
+        box.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Translator Tier / Model (vs. COLM Human Translations)</th>
+                  ${lengths.map(l => `<th class="num">${l.label}<br>BA@0.5 · AUROC (Rec)</th>`).join("")}
+                </tr>
+              </thead>
+              <tbody>
+                ${models.map(m => `
+                  <tr class="${m.hi ? 'row-highlight' : (m.warn ? 'row-warn' : '')}">
+                    <td style="font-weight:${m.hi || m.key==='ALL' || m.key==='small' ? '800' : '600'}">${esc(m.label)}</td>
+                    ${lengths.map(l => {
+                      const k = m.key.startsWith("_") ? `${l.tag}_${m.key}` : `${l.tag}_${m.key}`;
+                      const cell = grid[k];
+                      if (!cell || !cell.at_05) return `<td class="num mono">—</td>`;
+                      const a = cell.at_05;
+                      return `<td class="num mono"><strong>${fmtPct(a.ba)}</strong><div class="sub-line">AUC ${fmtNum(a.auroc, 3)} · Rec ${fmtPct(a.rec)}</div></td>`;
+                    }).join("")}
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+          <div class="note-box">
+            <strong>Homogenization Smoking Gun:</strong> As length grows from 100w → 600w, <strong>frontier LLMs</strong> become dramatically <em>easier</em> to detect
+            (GPT-5: <strong>75.0% → 86.7% BA</strong>, AUROC <strong>0.927</strong>; Gemini 2.5 Pro: <strong>74.6% → 85.9% BA</strong>, AUROC <strong>0.924</strong>),
+            while weak small LLMs (Llama-3.1-8B, Qwen2.5-3B) go the opposite direction (<strong>1.6%–6.2% recall</strong> at 600w, AUROC <strong>0.28–0.34</strong>) because they do not exhibit the frontier post-training homogenization signature.
+          </div>
+        `;
+        return;
+      }
+
+      const selectorHtml = `
+        <div class="sub-controls">
+          <div>
+            <strong>Dataset:</strong>
+            <select class="sel" id="bdDsSelect">
+              ${dsOrder.filter(k => dsMap[k]).map(k => `<option value="${k}" ${k === activeBdDs ? 'selected' : ''}>${esc(DS_LABELS[k] || k)}</option>`).join("")}
+            </select>
+          </div>
+          <div class="sub-line mono">Baseline: base_s17 · Val 5%-FPR threshold = ${breakdownData.thr_val_fpr05}</div>
+        </div>
+      `;
+
+      const dsObj = dsMap[activeBdDs] || dsMap.test_testB_strat;
+      let field = "by_tgt_lang";
+      let colName = "Target Language";
+      if (activeBdTab === "length") { field = "by_length"; colName = "Document Character Length Bucket"; }
+      if (activeBdTab === "gen") { field = "by_generator_vs_ht"; colName = "MT System / Generator (paired vs. dataset HT)"; }
+
+      const groups = dsObj[field] || {};
+      let entries = Object.entries(groups);
+      if (activeBdTab === "lang") {
+        entries.sort((a, b) => (b[1].at_05?.n || 0) - (a[1].at_05?.n || 0));
+      } else if (activeBdTab === "gen") {
+        entries.sort((a, b) => (b[1].at_05?.ba || 0) - (a[1].at_05?.ba || 0));
+      }
+
+      box.innerHTML = selectorHtml + `
+        <div class="table-wrap" style="max-height:420px;overflow-y:auto">
+          <table>
+            <thead>
+              <tr>
+                <th>${colName}</th>
+                <th class="num">N (HT/MT)</th>
+                <th class="num">BA@0.5 ↑</th>
+                <th class="num">BA@5%-FPR ↑</th>
+                <th class="num">HT FPR@0.5 ↓</th>
+                <th class="num">MT Rec@0.5 ↑</th>
+                <th class="num">AUROC ↑</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${entries.map(([gk, gv]) => {
+                const a = gv.at_05 || {};
+                const c = gv.at_fpr05 || {};
+                if (a.ba == null) {
+                  return `<tr><td><strong>${esc(gk)}</strong></td><td class="num mono">${a.n} (${a.n_ht}/${a.n_mt})</td><td colspan="5" class="num mono">single-class (mean P=${fmtNum(a.mean_p, 3)})</td></tr>`;
+                }
+                const cls = a.ba < 0.60 ? "row-warn" : (a.ba >= 0.88 ? "row-highlight" : "");
+                return `
+                  <tr class="${cls}">
+                    <td><strong>${esc(gk)}</strong></td>
+                    <td class="num mono">${a.n} (${a.n_ht}/${a.n_mt})</td>
+                    <td class="num mono"><strong>${fmtPct(a.ba)}</strong></td>
+                    <td class="num mono">${fmtPct(c.ba)}</td>
+                    <td class="num mono">${fmtPct(a.fpr)}</td>
+                    <td class="num mono">${fmtPct(a.rec)}</td>
+                    <td class="num mono">${fmtNum(a.auroc, 4)}</td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      const sel = document.getElementById("bdDsSelect");
+      if (sel) {
+        sel.addEventListener("change", () => {
+          activeBdDs = sel.value;
+          renderBreakdown();
+        });
+      }
     }
 
     function renderAgentsAndQueue(d) {
@@ -692,10 +940,10 @@
               ${jobs.map(j => `
                 <tr>
                   <td class="mono">${esc(j.id)}</td>
-                  <td class="mono" style="font-weight:600">${esc(j.name)}</td>
+                  <td class="mono" style="font-weight:700">${esc(j.name)}</td>
                   <td><span class="badge ${j.state === 'R' ? 'b-fable' : 'b-evaluation'}">${j.state === 'R' ? 'RUNNING' : 'QUEUED'}</span></td>
                   <td class="num mono">${esc(j.elapsed)}</td>
-                  <td class="mono" style="font-size:0.76rem;color:var(--muted)">${esc(j.node || j.reason)}</td>
+                  <td class="mono">${esc(j.node || j.reason)}</td>
                 </tr>
               `).join("")}
             </tbody>
@@ -743,9 +991,16 @@
 
     async function loadData() {
       try {
-        const resp = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
-        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-        const data = await resp.json();
+        const [r1, r2] = await Promise.all([
+          fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" }),
+          fetch(`./breakdown.json?t=${Date.now()}`, { cache: "no-store" }).catch(() => null)
+        ]);
+        if (!r1.ok) throw new Error(`HTTP ${r1.status}`);
+        const data = await r1.json();
+        if (r2 && r2.ok) {
+          breakdownData = await r2.json();
+          renderBreakdown();
+        }
         renderAll(data);
         countdown = 60;
       } catch (e) {
@@ -753,13 +1008,22 @@
       }
     }
 
-    document.querySelectorAll(".tab").forEach(btn => {
+    document.querySelectorAll("#leaderTabs .tab").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll("#leaderTabs .tab").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         const isDev = btn.dataset.tab === "dev";
         document.getElementById("tabDev").style.display = isDev ? "" : "none";
         document.getElementById("tabTest").style.display = isDev ? "none" : "";
+      });
+    });
+
+    document.querySelectorAll("#bdTabs .tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#bdTabs .tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeBdTab = btn.dataset.bd;
+        renderBreakdown();
       });
     });
 
