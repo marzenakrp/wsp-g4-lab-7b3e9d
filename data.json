@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-06T15:50:28-07:00",
-  "updated_human": "Dec 06, 2026 \u00b7 03:50 PM MST",
+  "updated_at": "2026-12-06T16:01:24-07:00",
+  "updated_human": "Dec 06, 2026 \u00b7 04:01 PM MST",
   "cluster": {
     "name": "SFU Solar (cs-venus-12)",
     "gpus": "2\u00d7 NVIDIA RTX A6000 (48 GB)",
     "running_count": 2,
-    "pending_count": 4,
+    "pending_count": 2,
     "jobs": [
       {
         "id": "511055",
@@ -16,42 +16,26 @@
         "reason": "(Dependency)"
       },
       {
-        "id": "511053",
-        "name": "astraLock",
-        "state": "PD",
-        "elapsed": "0:00",
-        "node": "",
-        "reason": "(Dependency)"
-      },
-      {
-        "id": "511103",
-        "name": "fable-final",
+        "id": "511054",
+        "name": "astraFinal",
         "state": "PD",
         "elapsed": "0:00",
         "node": "",
         "reason": "(Resources)"
       },
       {
-        "id": "511054",
-        "name": "astraFinal",
-        "state": "PD",
-        "elapsed": "0:00",
-        "node": "",
-        "reason": "(Dependency)"
+        "id": "511103",
+        "name": "fable-final",
+        "state": "R",
+        "elapsed": "6:10",
+        "node": "cs-venus-12",
+        "reason": "cs-venus-12"
       },
       {
         "id": "511069",
         "name": "fable5-A",
         "state": "R",
-        "elapsed": "13:30",
-        "node": "cs-venus-12",
-        "reason": "cs-venus-12"
-      },
-      {
-        "id": "511052",
-        "name": "astraMerge",
-        "state": "R",
-        "elapsed": "18:06",
+        "elapsed": "24:26",
         "node": "cs-venus-12",
         "reason": "cs-venus-12"
       }
