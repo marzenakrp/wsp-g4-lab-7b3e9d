@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-06T11:43:52-07:00",
-  "updated_human": "Dec 06, 2026 \u00b7 11:43 AM MST",
+  "updated_at": "2026-12-06T11:48:57-07:00",
+  "updated_human": "Dec 06, 2026 \u00b7 11:48 AM MST",
   "cluster": {
     "name": "SFU Solar (cs-venus-12)",
     "gpus": "2\u00d7 NVIDIA RTX A6000 (48 GB)",
     "running_count": 2,
-    "pending_count": 5,
+    "pending_count": 2,
     "jobs": [
       {
         "id": "510984",
@@ -21,37 +21,13 @@
         "state": "PD",
         "elapsed": "0:00",
         "node": "",
-        "reason": "(Priority)"
+        "reason": "(Resources)"
       },
       {
         "id": "510966",
         "name": "astra-ablate",
-        "state": "PD",
-        "elapsed": "0:00",
-        "node": "",
-        "reason": "(Resources)"
-      },
-      {
-        "id": "510965",
-        "name": "astra-mhold",
-        "state": "PD",
-        "elapsed": "0:00",
-        "node": "",
-        "reason": "(Dependency)"
-      },
-      {
-        "id": "510963",
-        "name": "astra-mergehead",
-        "state": "PD",
-        "elapsed": "0:00",
-        "node": "",
-        "reason": "(Dependency)"
-      },
-      {
-        "id": "510962",
-        "name": "astra-features",
         "state": "R",
-        "elapsed": "11:54",
+        "elapsed": "4:57",
         "node": "cs-venus-12",
         "reason": "cs-venus-12"
       },
@@ -59,7 +35,7 @@
         "id": "510950",
         "name": "wsp-baseline",
         "state": "R",
-        "elapsed": "43:44",
+        "elapsed": "48:49",
         "node": "cs-venus-12",
         "reason": "cs-venus-12"
       }
@@ -80,14 +56,14 @@
       "name": "Baseline (N100-G4-12B)",
       "role": "Frozen reference (s17 & s18)",
       "color": "slate",
-      "status": "Scoring Frozen Tests (8/11 sets for s17)",
+      "status": "Scoring Frozen Tests (11/11 sets for s17)",
       "done": false
     },
     {
       "name": "GPT-6.2-Astra",
       "role": "Closed-form Ridge Head + Layer-45 Causal Ablations",
       "color": "blue",
-      "status": "Running on GPU (astra-features, 11:54)",
+      "status": "Running on GPU (astra-ablate, 4:57)",
       "done": false
     },
     {
@@ -222,8 +198,76 @@
           "at_val_fpr05": {
             "ba": 0.85
           }
+        },
+        "test_colmcat": {
+          "auroc": 0.6156,
+          "bll": 2.3212,
+          "at_05": {
+            "ba": 0.6061,
+            "fpr": 0.2878,
+            "rec": 0.5
+          },
+          "at_val_fpr05": {
+            "ba": 0.5988
+          }
+        },
+        "test_colm18chk": {
+          "auroc": 0.5886,
+          "bll": 2.6939,
+          "at_05": {
+            "ba": 0.5914,
+            "fpr": 0.3256,
+            "rec": 0.5083
+          },
+          "at_val_fpr05": {
+            "ba": 0.5925
+          }
+        },
+        "test_wmt23_ht_bl_inj": {
+          "n": 150,
+          "mean_prob": 0.0796,
+          "pred_mt_05": 0.0533
         }
       },
+      "subgroups": {
+        "colmcat_strong": {
+          "auroc": 0.7961,
+          "at_05": {
+            "ba": 0.7509
+          }
+        },
+        "colmcat_small": {
+          "auroc": 0.4802,
+          "at_05": {
+            "ba": 0.4975
+          }
+        },
+        "heldext_unseen": {
+          "auroc": 0.7449,
+          "at_05": {
+            "ba": 0.6757
+          }
+        }
+      },
+      "flips": {
+        "val_dev_bl": {
+          "n_flipped": 218,
+          "n_clean_correct": 363,
+          "flip_rate": 0.601,
+          "mean_delta_logit": 9.64
+        },
+        "test_wmt23_bl": {
+          "n_flipped": 5,
+          "n_clean_correct": 146,
+          "flip_rate": 0.034,
+          "mean_delta_logit": 1.037
+        }
+      }
+    },
+    "base_s18": {
+      "agent": "Baseline",
+      "complete": false,
+      "datasets": {},
       "subgroups": {},
       "flips": {}
     }
