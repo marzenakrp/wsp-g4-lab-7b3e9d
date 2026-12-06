@@ -1,17 +1,33 @@
 {
-  "updated_at": "2026-12-06T12:59:03-07:00",
-  "updated_human": "Dec 06, 2026 \u00b7 12:59 PM MST",
+  "updated_at": "2026-12-06T13:10:59-07:00",
+  "updated_human": "Dec 06, 2026 \u00b7 01:10 PM MST",
   "cluster": {
     "name": "SFU Solar (cs-venus-12)",
     "gpus": "2\u00d7 NVIDIA RTX A6000 (48 GB)",
     "running_count": 2,
-    "pending_count": 0,
+    "pending_count": 8,
     "jobs": [
+      {
+        "id": "511033",
+        "name": "fable-final",
+        "state": "PD",
+        "elapsed": "0:00",
+        "node": "",
+        "reason": "(Resources)"
+      },
+      {
+        "id": "511053",
+        "name": "astraLock",
+        "state": "PD",
+        "elapsed": "0:00",
+        "node": "",
+        "reason": "(Dependency)"
+      },
       {
         "id": "510988",
         "name": "astra-locked",
         "state": "R",
-        "elapsed": "13:32",
+        "elapsed": "25:28",
         "node": "cs-venus-12",
         "reason": "cs-venus-12"
       },
@@ -19,9 +35,57 @@
         "id": "510984",
         "name": "fable-wsp2",
         "state": "R",
-        "elapsed": "58:41",
+        "elapsed": "1:10:37",
         "node": "cs-venus-12",
         "reason": "cs-venus-12"
+      },
+      {
+        "id": "511052",
+        "name": "astraMerge",
+        "state": "PD",
+        "elapsed": "0:00",
+        "node": "",
+        "reason": "(Priority)"
+      },
+      {
+        "id": "511051",
+        "name": "astraSurg",
+        "state": "PD",
+        "elapsed": "0:00",
+        "node": "",
+        "reason": "(Priority)"
+      },
+      {
+        "id": "511049",
+        "name": "astra18",
+        "state": "PD",
+        "elapsed": "0:00",
+        "node": "",
+        "reason": "(Priority)"
+      },
+      {
+        "id": "511048",
+        "name": "astra17",
+        "state": "PD",
+        "elapsed": "0:00",
+        "node": "",
+        "reason": "(Priority)"
+      },
+      {
+        "id": "511035",
+        "name": "wsp-v5-base",
+        "state": "PD",
+        "elapsed": "0:00",
+        "node": "",
+        "reason": "(Nodes required for job are DOWN, DRAINED or reserved for jobs in higher priority partitions)"
+      },
+      {
+        "id": "511054",
+        "name": "astraFinal",
+        "state": "PD",
+        "elapsed": "0:00",
+        "node": "",
+        "reason": "(Dependency)"
       }
     ]
   },
@@ -54,7 +118,7 @@
       "name": "Claude Fable 5.2",
       "role": "Rank-1 Geometry + Invariant Shrinkage-LDA + LoRA Surgery",
       "color": "emerald",
-      "status": "Running on GPU (fable-wsp2, 58:41)",
+      "status": "Adapter Locked \u00b7 Running Final Eval",
       "done": false
     }
   ],
