@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-06T13:10:59-07:00",
-  "updated_human": "Dec 06, 2026 \u00b7 01:10 PM MST",
+  "updated_at": "2026-12-06T13:19:36-07:00",
+  "updated_human": "Dec 06, 2026 \u00b7 01:19 PM MST",
   "cluster": {
     "name": "SFU Solar (cs-venus-12)",
     "gpus": "2\u00d7 NVIDIA RTX A6000 (48 GB)",
-    "running_count": 2,
-    "pending_count": 8,
+    "running_count": 3,
+    "pending_count": 10,
     "jobs": [
       {
         "id": "511033",
@@ -16,6 +16,14 @@
         "reason": "(Resources)"
       },
       {
+        "id": "511055",
+        "name": "astraReport",
+        "state": "PD",
+        "elapsed": "0:00",
+        "node": "",
+        "reason": "(Dependency)"
+      },
+      {
         "id": "511053",
         "name": "astraLock",
         "state": "PD",
@@ -24,10 +32,18 @@
         "reason": "(Dependency)"
       },
       {
+        "id": "511070",
+        "name": "fable5-asm",
+        "state": "R",
+        "elapsed": "0:47",
+        "node": "cs-venus-12",
+        "reason": "cs-venus-12"
+      },
+      {
         "id": "510988",
         "name": "astra-locked",
         "state": "R",
-        "elapsed": "25:28",
+        "elapsed": "34:05",
         "node": "cs-venus-12",
         "reason": "cs-venus-12"
       },
@@ -35,9 +51,17 @@
         "id": "510984",
         "name": "fable-wsp2",
         "state": "R",
-        "elapsed": "1:10:37",
+        "elapsed": "1:19:14",
         "node": "cs-venus-12",
         "reason": "cs-venus-12"
+      },
+      {
+        "id": "511069",
+        "name": "fable5-A",
+        "state": "PD",
+        "elapsed": "0:00",
+        "node": "",
+        "reason": "(Priority)"
       },
       {
         "id": "511052",
