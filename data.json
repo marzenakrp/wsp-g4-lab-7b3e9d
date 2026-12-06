@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-06T11:58:44-07:00",
-  "updated_human": "Dec 06, 2026 \u00b7 11:58 AM MST",
+  "updated_at": "2026-12-06T12:03:58-07:00",
+  "updated_human": "Dec 06, 2026 \u00b7 12:03 PM MST",
   "cluster": {
     "name": "SFU Solar (cs-venus-12)",
     "gpus": "2\u00d7 NVIDIA RTX A6000 (48 GB)",
@@ -10,26 +10,26 @@
       {
         "id": "510984",
         "name": "fable-wsp2",
-        "state": "PD",
-        "elapsed": "0:00",
-        "node": "",
-        "reason": "(Resources)"
+        "state": "R",
+        "elapsed": "3:36",
+        "node": "cs-venus-12",
+        "reason": "cs-venus-12"
       },
       {
         "id": "510967",
         "name": "astra-ablate",
         "state": "R",
-        "elapsed": "2:58",
+        "elapsed": "8:12",
         "node": "cs-venus-12",
         "reason": "cs-venus-12"
       },
       {
-        "id": "510950",
-        "name": "wsp-baseline",
-        "state": "R",
-        "elapsed": "58:36",
-        "node": "cs-venus-12",
-        "reason": "cs-venus-12"
+        "id": "510987",
+        "name": "wsp-base-s18",
+        "state": "PD",
+        "elapsed": "0:00",
+        "node": "",
+        "reason": "(Resources)"
       }
     ]
   },
@@ -55,14 +55,14 @@
       "name": "GPT-6.2-Astra",
       "role": "Closed-form Ridge Head + Layer-45 Causal Ablations",
       "color": "blue",
-      "status": "Running on GPU (astra-ablate, 2:58)",
+      "status": "Running on GPU (astra-ablate, 8:12)",
       "done": false
     },
     {
       "name": "Claude Fable 5.2",
       "role": "Rank-1 Geometry + Invariant Shrinkage-LDA + LoRA Surgery",
       "color": "emerald",
-      "status": "Queued (1 SLURM jobs waiting)",
+      "status": "Running on GPU (fable-wsp2, 3:36)",
       "done": false
     }
   ],
@@ -288,6 +288,11 @@
           "n": 400,
           "mean_prob": 0.1032,
           "pred_mt_05": 0.1125
+        },
+        "val_dev_bl_inj": {
+          "n": 400,
+          "mean_prob": 0.6478,
+          "pred_mt_05": 0.6525
         }
       },
       "subgroups": {},
