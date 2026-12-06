@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-06T15:00:11-07:00",
-  "updated_human": "Dec 06, 2026 \u00b7 03:00 PM MST",
+  "updated_at": "2026-12-06T15:10:14-07:00",
+  "updated_human": "Dec 06, 2026 \u00b7 03:10 PM MST",
   "cluster": {
     "name": "SFU Solar (cs-venus-12)",
     "gpus": "2\u00d7 NVIDIA RTX A6000 (48 GB)",
     "running_count": 2,
-    "pending_count": 7,
+    "pending_count": 6,
     "jobs": [
       {
         "id": "511055",
@@ -45,14 +45,6 @@
         "state": "PD",
         "elapsed": "0:00",
         "node": "",
-        "reason": "(Priority)"
-      },
-      {
-        "id": "511051",
-        "name": "astraSurg",
-        "state": "PD",
-        "elapsed": "0:00",
-        "node": "",
         "reason": "(Resources)"
       },
       {
@@ -64,10 +56,10 @@
         "reason": "(Dependency)"
       },
       {
-        "id": "511049",
-        "name": "astra18",
+        "id": "511051",
+        "name": "astraSurg",
         "state": "R",
-        "elapsed": "15:39",
+        "elapsed": "2:57",
         "node": "cs-venus-12",
         "reason": "cs-venus-12"
       },
@@ -75,7 +67,7 @@
         "id": "511035",
         "name": "wsp-v5-base",
         "state": "R",
-        "elapsed": "1:37:19",
+        "elapsed": "1:47:22",
         "node": "cs-venus-12",
         "reason": "cs-venus-12"
       }
