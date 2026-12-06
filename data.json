@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-06T15:30:21-07:00",
-  "updated_human": "Dec 06, 2026 \u00b7 03:30 PM MST",
+  "updated_at": "2026-12-06T15:40:24-07:00",
+  "updated_human": "Dec 06, 2026 \u00b7 03:40 PM MST",
   "cluster": {
     "name": "SFU Solar (cs-venus-12)",
     "gpus": "2\u00d7 NVIDIA RTX A6000 (48 GB)",
     "running_count": 2,
-    "pending_count": 6,
+    "pending_count": 4,
     "jobs": [
       {
         "id": "511055",
@@ -29,22 +29,6 @@
         "state": "PD",
         "elapsed": "0:00",
         "node": "",
-        "reason": "(Priority)"
-      },
-      {
-        "id": "511069",
-        "name": "fable5-A",
-        "state": "PD",
-        "elapsed": "0:00",
-        "node": "",
-        "reason": "(Priority)"
-      },
-      {
-        "id": "511052",
-        "name": "astraMerge",
-        "state": "PD",
-        "elapsed": "0:00",
-        "node": "",
         "reason": "(Resources)"
       },
       {
@@ -56,18 +40,18 @@
         "reason": "(Dependency)"
       },
       {
-        "id": "511051",
-        "name": "astraSurg",
+        "id": "511069",
+        "name": "fable5-A",
         "state": "R",
-        "elapsed": "23:04",
+        "elapsed": "3:26",
         "node": "cs-venus-12",
         "reason": "cs-venus-12"
       },
       {
-        "id": "511035",
-        "name": "wsp-v5-base",
+        "id": "511052",
+        "name": "astraMerge",
         "state": "R",
-        "elapsed": "2:07:29",
+        "elapsed": "8:02",
         "node": "cs-venus-12",
         "reason": "cs-venus-12"
       }
@@ -102,7 +86,7 @@
       "name": "Claude Fable 5.2",
       "role": "Rank-1 Geometry + Invariant Shrinkage-LDA + LoRA Surgery",
       "color": "emerald",
-      "status": "Adapter Locked \u00b7 Queued for Final Eval",
+      "status": "Adapter Locked \u00b7 Running Final Eval",
       "done": false
     }
   ],
