@@ -1,17 +1,25 @@
 {
-  "updated_at": "2026-12-06T12:09:00-07:00",
-  "updated_human": "Dec 06, 2026 \u00b7 12:09 PM MST",
+  "updated_at": "2026-12-06T12:14:01-07:00",
+  "updated_human": "Dec 06, 2026 \u00b7 12:14 PM MST",
   "cluster": {
     "name": "SFU Solar (cs-venus-12)",
     "gpus": "2\u00d7 NVIDIA RTX A6000 (48 GB)",
     "running_count": 2,
-    "pending_count": 0,
+    "pending_count": 1,
     "jobs": [
+      {
+        "id": "510988",
+        "name": "astra-locked",
+        "state": "PD",
+        "elapsed": "0:00",
+        "node": "",
+        "reason": "(Resources)"
+      },
       {
         "id": "510984",
         "name": "fable-wsp2",
         "state": "R",
-        "elapsed": "8:38",
+        "elapsed": "13:39",
         "node": "cs-venus-12",
         "reason": "cs-venus-12"
       },
@@ -19,7 +27,7 @@
         "id": "510987",
         "name": "wsp-base-s18",
         "state": "R",
-        "elapsed": "1:42",
+        "elapsed": "6:43",
         "node": "cs-venus-12",
         "reason": "cs-venus-12"
       }
@@ -47,14 +55,14 @@
       "name": "GPT-6.2-Astra",
       "role": "Closed-form Ridge Head + Layer-45 Causal Ablations",
       "color": "blue",
-      "status": "Analyzing / Designing Edits",
+      "status": "Adapter Locked \u00b7 Queued for Final Eval",
       "done": false
     },
     {
       "name": "Claude Fable 5.2",
       "role": "Rank-1 Geometry + Invariant Shrinkage-LDA + LoRA Surgery",
       "color": "emerald",
-      "status": "Running on GPU (fable-wsp2, 8:38)",
+      "status": "Running on GPU (fable-wsp2, 13:39)",
       "done": false
     }
   ],
