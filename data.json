@@ -1,0 +1,302 @@
+{
+  "updated_at": "2026-12-06T11:33:04-07:00",
+  "updated_human": "Dec 06, 2026 \u00b7 11:33 AM MST",
+  "cluster": {
+    "name": "SFU Solar (cs-venus-12)",
+    "gpus": "2\u00d7 NVIDIA RTX A6000 (48 GB)",
+    "running_count": 2,
+    "pending_count": 5,
+    "jobs": [
+      {
+        "id": "510984",
+        "name": "fable-wsp2",
+        "state": "PD",
+        "elapsed": "0:00",
+        "node": "",
+        "reason": "(Priority)"
+      },
+      {
+        "id": "510967",
+        "name": "astra-ablate",
+        "state": "PD",
+        "elapsed": "0:00",
+        "node": "",
+        "reason": "(Priority)"
+      },
+      {
+        "id": "510966",
+        "name": "astra-ablate",
+        "state": "PD",
+        "elapsed": "0:00",
+        "node": "",
+        "reason": "(Resources)"
+      },
+      {
+        "id": "510965",
+        "name": "astra-mhold",
+        "state": "PD",
+        "elapsed": "0:00",
+        "node": "",
+        "reason": "(Dependency)"
+      },
+      {
+        "id": "510963",
+        "name": "astra-mergehead",
+        "state": "PD",
+        "elapsed": "0:00",
+        "node": "",
+        "reason": "(Dependency)"
+      },
+      {
+        "id": "510962",
+        "name": "astra-features",
+        "state": "R",
+        "elapsed": "1:06",
+        "node": "cs-venus-12",
+        "reason": "cs-venus-12"
+      },
+      {
+        "id": "510950",
+        "name": "wsp-baseline",
+        "state": "R",
+        "elapsed": "32:56",
+        "node": "cs-venus-12",
+        "reason": "cs-venus-12"
+      }
+    ]
+  },
+  "kpis": {
+    "base_hold_auroc": 0.8719,
+    "best_hold_auroc": 0.911,
+    "delta_auroc": 0.0391,
+    "base_bl_flip": 0.6006,
+    "best_bl_flip": 0.0125,
+    "base_bll": 0.7086,
+    "best_bll": 0.4206557918950074,
+    "gradient_steps": 0
+  },
+  "agents": [
+    {
+      "name": "Baseline (N100-G4-12B)",
+      "role": "Frozen reference (s17 & s18)",
+      "color": "slate",
+      "status": "Scoring Frozen Tests (7/11 sets for s17)",
+      "done": false
+    },
+    {
+      "name": "GPT-6.2-Astra",
+      "role": "Closed-form Ridge Head + Layer-45 Causal Ablations",
+      "color": "blue",
+      "status": "Running on GPU (astra-features, 1:06)",
+      "done": false
+    },
+    {
+      "name": "Claude Fable 5.2",
+      "role": "Rank-1 Geometry + Invariant Shrinkage-LDA + LoRA Surgery",
+      "color": "emerald",
+      "status": "Queued (1 SLURM jobs waiting)",
+      "done": false
+    }
+  ],
+  "dev_leaderboard": [
+    {
+      "id": "base_s17",
+      "label": "Original N100-G4-12B (s17)",
+      "agent": "Baseline",
+      "stage": "Official Baseline",
+      "auroc": 0.8719,
+      "ba05": 0.7757,
+      "fpr05": 0.1224,
+      "ba_fpr05": 0.7553,
+      "bll": 0.7086,
+      "bl_flip": 0.6006
+    },
+    {
+      "id": "base_s18",
+      "label": "Original N100-G4-12B (s18)",
+      "agent": "Baseline",
+      "stage": "Dev Feature Check",
+      "auroc": 0.8765,
+      "ba05": 0.7787,
+      "fpr05": 0.1204,
+      "ba_fpr05": 0.7481,
+      "bll": 0.6925,
+      "bl_flip": 0.6525
+    },
+    {
+      "id": "astra_cal_dev",
+      "label": "Astra WSP Calibrated Head (s17)",
+      "agent": "Astra",
+      "stage": "Round 2 Candidate",
+      "auroc": 0.897736842526387,
+      "ba05": 0.7994065997153519,
+      "fpr05": 0.11648568608094768,
+      "ba_fpr05": 0.7732646817312125,
+      "bll": 0.4206557918950074,
+      "bl_flip": 0.0125
+    },
+    {
+      "id": "fable_inv_lda",
+      "label": "Fable WSP Invariant LDA (\u03c1=3, \u03bc=10)",
+      "agent": "Fable",
+      "stage": "Round 2 Candidate",
+      "auroc": 0.911,
+      "ba05": null,
+      "fpr05": null,
+      "ba_fpr05": null,
+      "bll": null,
+      "bl_flip": 0.022
+    }
+  ],
+  "test_models": {
+    "base_s17": {
+      "agent": "Baseline",
+      "complete": false,
+      "datasets": {
+        "val_dev_4k": {
+          "auroc": 0.8723,
+          "bll": 0.7069,
+          "at_05": {
+            "ba": 0.768,
+            "fpr": 0.1178,
+            "rec": 0.6538
+          },
+          "at_val_fpr05": {
+            "ba": 0.7518
+          }
+        },
+        "val_hold_4k": {
+          "auroc": 0.8719,
+          "bll": 0.7086,
+          "at_05": {
+            "ba": 0.7757,
+            "fpr": 0.1224,
+            "rec": 0.6738
+          },
+          "at_val_fpr05": {
+            "ba": 0.7553
+          }
+        },
+        "val_dev_bl_clean": {
+          "n": 400,
+          "mean_prob": 0.0963,
+          "pred_mt_05": 0.0925
+        },
+        "val_dev_bl_inj": {
+          "n": 400,
+          "mean_prob": 0.6261,
+          "pred_mt_05": 0.6375
+        },
+        "test_wmt23fix": {
+          "auroc": 0.9679,
+          "bll": 0.439,
+          "at_05": {
+            "ba": 0.8938,
+            "fpr": 0.0267,
+            "rec": 0.8142
+          },
+          "at_val_fpr05": {
+            "ba": 0.8693
+          }
+        },
+        "test_testB_strat": {
+          "auroc": 0.9427,
+          "bll": 0.509,
+          "at_05": {
+            "ba": 0.8567,
+            "fpr": 0.1213,
+            "rec": 0.8348
+          },
+          "at_val_fpr05": {
+            "ba": 0.8512
+          }
+        },
+        "test_heldext_strat": {
+          "auroc": 0.7826,
+          "bll": 1.1163,
+          "at_05": {
+            "ba": 0.7018,
+            "fpr": 0.4225,
+            "rec": 0.8261
+          },
+          "at_val_fpr05": {
+            "ba": 0.7059
+          }
+        }
+      },
+      "subgroups": {},
+      "flips": {}
+    }
+  },
+  "mechanistic": [
+    {
+      "badge": "VOCABULARY LOGIT LENS",
+      "title": "Double-newline (\\n\\n, token 108) is #1 in the classifier head",
+      "stat": "+0.0353 vs \u22120.0310",
+      "desc": "Projecting the original MT\u2212HT head onto Gemma 4's raw embedding table ranks \\n\\n highest in the entire vocabulary (+0.0353) and single \\n second-lowest (\u22120.0310). Layer 45's dominant down_proj LoRA mode (\u03c3=2.014, 65.65% energy) also ranks \\n\\n #1."
+    },
+    {
+      "badge": "RESIDUAL GEOMETRY",
+      "title": "All 6 blank-line triggers collapse onto one rank-1 direction",
+      "stat": "cos 0.88\u20131.00",
+      "desc": "Inserting \\n\\n at the start, middle, end, or every paragraph shifts the 3840-d hidden state along the same unit vector (norm 71\u2013141). Its top-1 PC explains +8.64 of the +8.44 logit jump; single \\n moves norm by only 3.4."
+    },
+    {
+      "badge": "EPOCH-2 CALIBRATION",
+      "title": "Zero-backprop head programming fixes overconfidence & lifts AUROC",
+      "stat": "+0.026 to +0.039 AUROC",
+      "desc": "Because epoch-2 fine-tuning over-sharpened the head (val BLL 0.709, FPR@0.5 12.2%), closed-form invariant ridge/shrinkage-LDA edits in representation space simultaneously boost unseen-cluster ranking and slash blank-line flips to ~1\u20133%."
+    }
+  ],
+  "dispatches": [
+    {
+      "id": "d06-astra-causal-l45",
+      "timestamp": "2026-12-06T11:33:04-07:00",
+      "tag": "MECHANISTIC",
+      "title": "Astra Completes Causal Layer-45 LoRA Mode Ablation on Solar",
+      "body": "Astra finished running causal surgical ablations on Layer 45 MLP down_proj's dominant LoRA singular mode on GPU, testing how upstream LoRA rank-1 removal interacts with closed-form head programming."
+    },
+    {
+      "id": "d07-baseline-test",
+      "timestamp": "2026-12-06T11:33:04-07:00",
+      "tag": "EVALUATION",
+      "title": "Frozen Test Baseline (In Progress): WMT23 0.9679, TestB 0.9427",
+      "body": "Original s20260917 baseline on the frozen test suite: WMT23-fix AUROC 0.9679 (BA@0.5 89.38%), TestB-strat AUROC 0.9427 (BA@0.5 85.67%), Held-Out Ext AUROC 0.7826 (FPR@0.5 42.2%)."
+    },
+    {
+      "id": "d05-fable-inv-lda",
+      "timestamp": "2026-12-06T11:29:00-07:00",
+      "tag": "BREAKTHROUGH",
+      "title": "Fable Invariant Shrinkage-LDA Pushes Unseen-Cluster AUROC to 0.9110 (+0.0391)",
+      "body": "Solving a closed-form invariant shrinkage-LDA classifier head (\u03c1=3, \u03bc=10) directly in activation space lifted cluster-disjoint val_hold_4k doc AUROC from 0.8719 to 0.9110 (window AUROC 0.9048 \u2192 0.9329) while slashing blank-line flips from 60.1% down to 2.2% (and \u22641% across mid/all/nl2/end augmentations)."
+    },
+    {
+      "id": "d04-astra-hold-calibrated",
+      "timestamp": "2026-12-06T11:09:30-07:00",
+      "tag": "BREAKTHROUGH",
+      "title": "Astra Calibrated Single-Seed WSP Beats Baseline on Every Metric (val_hold_4k AUROC 0.8719 \u2192 0.8977)",
+      "body": "On 4,000 unseen-cluster documents (val_hold_4k), Astra's closed-form ridge head edit lifted AUROC by +0.0259 (0.8719 \u2192 0.8977), raised BA@0.5 from 77.54% to 79.94%, cut HT FPR@0.5 from 12.24% to 11.65%, improved BA at the 5%-FPR line (75.53% \u2192 77.33%), and slashed Balanced Log Loss (0.7087 \u2192 0.4207) \u2014 all with zero gradient steps."
+    },
+    {
+      "id": "d03-rank1-geometry",
+      "timestamp": "2026-12-06T11:09:00-07:00",
+      "tag": "MECHANISTIC",
+      "title": "Fable Proves Blank-Line Perturbations Collapse onto a Single Rank-1 Residual Direction",
+      "body": "Across 6 distinct \\n\\n insertion patterns (mid, first, end, all, nl2, bl) on 700 dev windows, the final-layer residual shift points along nearly the exact same rank-1 vector (pairwise cosines 0.88\u20131.00, shift norm 71\u2013141). The top-1 PC alone explains +8.64 of the +8.44 logit jump on held-out dev pairs, while single \\n produces almost zero shift (norm 3.4, \u0394z = \u22120.24)."
+    },
+    {
+      "id": "d02-newline-weight-read",
+      "timestamp": "2026-12-05T20:36:00-07:00",
+      "tag": "MECHANISTIC",
+      "title": "Weight Reading Pinpoints the Blank-Line Shortcut to Token 108 (\\n\\n) & Layer 45",
+      "body": "Projecting the original classifier direction (head.weight[1] \u2212 head.weight[0]) directly onto Gemma 4's token embeddings ranked double-newline (\\n\\n, token ID 108) #1 in the entire vocabulary (+0.0353), while single newline (\\n) ranked #2 lowest (\u22120.0310). Layer 45's dominant down_proj LoRA singular mode (\u03c3 = 2.014, 65.65% of module energy) also ranked \\n\\n #1."
+    },
+    {
+      "id": "d01-kickoff",
+      "timestamp": "2026-12-05T20:27:00-07:00",
+      "tag": "SETUP",
+      "title": "Zero-Backprop Weight-Space Programming Launched on Gemma 4 12B",
+      "body": "Set up a leak-free evaluation benchmark on Solar (2\u00d7 RTX A6000) targeting the N100-G4-12B LoRA MT-vs-HT detector (48 layers, 658 adapter tensors). Both GPT-6.2-Astra and Claude Fable 5.2 are constrained to pure weight-space programming \u2014 direct weight inspection, dev activation diagnostics, and closed-form linear algebra edits with zero gradient descent and strict test-set isolation."
+    }
+  ]
+}

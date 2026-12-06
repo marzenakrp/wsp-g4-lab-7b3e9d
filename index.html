@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Gemma 4 12B Weight-Space Programming · Live Monitor &amp; Lab Dispatches</title>
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --surface: #ffffff;
+      --surface-alt: #f1efe9;
+      --border: #e4e0d8;
+      --ink: #161a22;
+      --muted: #5b6370;
+      --faint: #8a929e;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --rose: #be123c;
+      --rose-soft: #fff1f2;
+      --slate: #475569;
+      --slate-soft: #f1f5f9;
+      --radius: 12px;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.03);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 246, 242, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .live-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.5);
+      animation: pulse 2s infinite;
+      flex-shrink: 0;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.45); }
+      70% { box-shadow: 0 0 0 8px rgba(5, 150, 105, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0); }
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.76rem;
+      font-weight: 500;
+    }
+    button.btn {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button.btn:hover { background: var(--surface-alt); border-color: #cfc9bd; }
+    main {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 22px 20px 48px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .kpi-val {
+      margin-top: 6px;
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .kpi-sub {
+      margin-top: 5px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .delta-good { color: var(--emerald); font-weight: 600; }
+    .delta-warn { color: var(--amber); font-weight: 600; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .stack { display: flex; flex-direction: column; gap: 20px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .card-body { padding: 16px 18px; }
+
+    .tabs {
+      display: inline-flex;
+      background: var(--surface-alt);
+      padding: 3px;
+      border-radius: 9px;
+      gap: 2px;
+    }
+    .tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+    th {
+      text-align: left;
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 600;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    th.num, td.num { text-align: right; }
+    td {
+      padding: 10px 10px;
+      border-bottom: 1px solid #f0ede6;
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    .table-wrap { overflow-x: auto; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .b-baseline { background: var(--slate-soft); color: var(--slate); }
+    .b-astra { background: var(--blue-soft); color: var(--blue); }
+    .b-fable { background: var(--emerald-soft); color: var(--emerald); }
+    .b-breakthrough { background: var(--emerald-soft); color: var(--emerald); }
+    .b-mechanistic { background: var(--blue-soft); color: var(--blue); }
+    .b-evaluation { background: var(--amber-soft); color: var(--amber); }
+    .b-result { background: #f3e8ff; color: #7e22ce; }
+    .b-setup { background: var(--slate-soft); color: var(--slate); }
+
+    .bar-track {
+      width: 82px;
+      height: 6px;
+      background: #ece9e1;
+      border-radius: 999px;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 6px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--blue);
+    }
+    .bar-fill.emerald { background: var(--emerald); }
+    .bar-fill.slate { background: #94a3b8; }
+    .bar-fill.rose { background: var(--rose); }
+
+    .agent-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .agent-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 13px;
+      background: var(--bg);
+    }
+    .agent-name { font-weight: 700; font-size: 0.86rem; }
+    .agent-role { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+    .agent-status {
+      margin-top: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot-sm { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .dot-emerald { background: var(--emerald); }
+    .dot-blue { background: var(--blue); }
+    .dot-amber { background: #d97706; }
+
+    .mech-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .mech-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 14px;
+      background: #fcfbf8;
+    }
+    .mech-stat {
+      margin: 6px 0 4px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .mech-title { font-size: 0.83rem; font-weight: 700; line-height: 1.35; }
+    .mech-desc { font-size: 0.77rem; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+
+    .filter-row {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .dispatch-list {
+      display: flex;
+      flex-direction: column;
+      divide-y: 1px solid var(--border);
+    }
+    .dispatch {
+      padding: 14px 18px;
+      border-bottom: 1px solid #f0ede6;
+    }
+    .dispatch:last-child { border-bottom: none; }
+    .dispatch-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .dispatch-time { font-size: 0.72rem; color: var(--faint); }
+    .dispatch-title {
+      margin: 0 0 5px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .dispatch-body {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .note-box {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      font-size: 0.77rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    footer {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 20px 36px;
+      font-size: 0.75rem;
+      color: var(--faint);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    @media (max-width: 980px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .layout { grid-template-columns: 1fr; }
+      .agent-grid, .mech-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span class="live-dot" id="liveDot"></span>
+        <div>
+          <h1>Gemma 4 12B · Weight-Space Programming Live Monitor</h1>
+          <div class="subtitle">Zero-backprop MT-vs-HT detector surgery · GPT-6.2-Astra vs. Claude Fable 5.2 on SFU Solar</div>
+        </div>
+      </div>
+      <div class="header-controls">
+        <span class="pill" id="syncBadge">Syncing…</span>
+        <span class="pill mono" id="countdownPill">Auto-refresh 60s</span>
+        <button class="btn" id="refreshBtn" type="button">Refresh now</button>
+        <button class="btn" id="copyBtn" type="button">Copy share link</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <div class="layout">
+      <div class="stack">
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Live Experiment Leaderboard</h2>
+            <div class="tabs">
+              <button class="tab active" data-tab="dev" type="button">Dev Holdout (4k unseen clusters)</button>
+              <button class="tab" data-tab="test" type="button">Frozen Test Suite (7 sets)</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div id="tabDev"></div>
+            <div id="tabTest" style="display:none"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Solar Compute &amp; Agent Pipeline</h2>
+            <span class="mono" style="font-size:0.75rem;color:var(--muted)" id="clusterSummary">cs-venus-12 · 2× RTX A6000</span>
+          </div>
+          <div class="card-body">
+            <div class="agent-grid" id="agentGrid"></div>
+            <div class="table-wrap" id="queueWrap"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Weight-Space Mechanistic Discoveries</h2>
+            <span style="font-size:0.75rem;color:var(--muted)">Direct parameter reading + activation geometry</span>
+          </div>
+          <div class="card-body">
+            <div class="mech-grid" id="mechGrid"></div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="stack">
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Lab Dispatches &amp; News</h2>
+            <div class="filter-row" id="filterRow">
+              <button class="chip active" data-tag="ALL" type="button">All</button>
+              <button class="chip" data-tag="BREAKTHROUGH" type="button">Breakthrough</button>
+              <button class="chip" data-tag="MECHANISTIC" type="button">Mechanistic</button>
+              <button class="chip" data-tag="EVALUATION" type="button">Eval</button>
+              <button class="chip" data-tag="RESULT" type="button">Final</button>
+            </div>
+          </div>
+          <div class="dispatch-list" id="dispatchList"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <span>Unlisted research telemetry · Aggregate metrics &amp; plain-English dispatches only (zero raw texts or private paths).</span>
+    <span id="footerMeta" class="mono"></span>
+  </footer>
+
+  <script>
+    let latestData = null;
+    let activeTag = "ALL";
+    let countdown = 60;
+
+    const fmtPct = (v) => (v == null ? "—" : (v * 100).toFixed(2) + "%");
+    const fmtNum = (v, d = 4) => (v == null ? "—" : Number(v).toFixed(d));
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+    function badgeClass(agent) {
+      const a = (agent || "").toLowerCase();
+      if (a.includes("astra")) return "b-astra";
+      if (a.includes("fable")) return "b-fable";
+      return "b-baseline";
+    }
+    function barColor(agent) {
+      const a = (agent || "").toLowerCase();
+      if (a.includes("astra")) return "";
+      if (a.includes("fable")) return "emerald";
+      return "slate";
+    }
+    function tagClass(tag) {
+      const t = (tag || "").toLowerCase();
+      if (t === "breakthrough") return "b-breakthrough";
+      if (t === "mechanistic") return "b-mechanistic";
+      if (t === "evaluation") return "b-evaluation";
+      if (t === "result") return "b-result";
+      return "b-setup";
+    }
+    function relTime(iso) {
+      if (!iso) return "";
+      const diff = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 1000));
+      if (diff < 60) return `${diff}s ago`;
+      if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
+      if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
+      return `${Math.floor(diff / 86400)}d ago`;
+    }
+
+    function renderKPIs(d) {
+      const k = d.kpis;
+      const cards = [
+        {
+          label: "Best Unseen-Cluster AUROC",
+          val: fmtNum(k.best_hold_auroc, 4),
+          sub: `<span class="delta-good">+${fmtNum(k.delta_auroc, 4)}</span> vs. ${fmtNum(k.base_hold_auroc, 4)} baseline (val_hold_4k)`
+        },
+        {
+          label: "Blank-Line HT Flip Rate",
+          val: fmtPct(k.best_bl_flip),
+          sub: `<span class="delta-good">Down from ${fmtPct(k.base_bl_flip)}</span> on \\n\\n stress test`
+        },
+        {
+          label: "Best Balanced Log Loss",
+          val: fmtNum(k.best_bll, 4),
+          sub: `<span class="delta-good">−${fmtNum(k.base_bll - k.best_bll, 4)}</span> vs. ${fmtNum(k.base_bll, 4)} epoch-2 head`
+        },
+        {
+          label: "Gradient Descent Steps",
+          val: String(k.gradient_steps),
+          sub: `Pure Weight-Space Programming · 100% drop-in LoRA+head`
+        }
+      ];
+      document.getElementById("kpiGrid").innerHTML = cards.map(c => `
+        <div class="kpi-card">
+          <div class="kpi-label">${c.label}</div>
+          <div class="kpi-val mono">${c.val}</div>
+          <div class="kpi-sub">${c.sub}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderDevTable(d) {
+      const rows = d.dev_leaderboard || [];
+      const html = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Model / WSP Edit</th>
+                <th>Track</th>
+                <th class="num">AUROC ↑</th>
+                <th class="num">BA@0.5 ↑</th>
+                <th class="num">HT FPR@0.5 ↓</th>
+                <th class="num">BA@5%-FPR ↑</th>
+                <th class="num">BLL ↓</th>
+                <th class="num">\\n\\n Flips ↓</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(r => {
+                const aucPct = r.auroc ? Math.max(0, Math.min(100, (r.auroc - 0.80) / 0.15 * 100)) : 0;
+                const flipGood = r.bl_flip != null && r.bl_flip < 0.05;
+                return `
+                  <tr>
+                    <td>
+                      <div style="font-weight:600">${esc(r.label)}</div>
+                      <div style="font-size:0.72rem;color:var(--faint)">${esc(r.stage)}</div>
+                    </td>
+                    <td><span class="badge ${badgeClass(r.agent)}">${esc(r.agent)}</span></td>
+                    <td class="num mono">
+                      <span class="bar-track"><span class="bar-fill ${barColor(r.agent)}" style="width:${aucPct.toFixed(0)}%"></span></span>
+                      <strong>${fmtNum(r.auroc, 4)}</strong>
+                    </td>
+                    <td class="num mono">${fmtPct(r.ba05)}</td>
+                    <td class="num mono">${fmtPct(r.fpr05)}</td>
+                    <td class="num mono">${fmtPct(r.ba_fpr05)}</td>
+                    <td class="num mono">${fmtNum(r.bll, 4)}</td>
+                    <td class="num mono ${flipGood ? 'delta-good' : ''}">${fmtPct(r.bl_flip)}</td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+        <div class="note-box">
+          <strong>Strict isolation:</strong> All development &amp; weight solving uses <code>val_dev_4k</code> only.
+          <code>val_hold_4k</code> is 4,000 cluster-disjoint documents held out for internal sanity checks.
+          Frozen test sets are untouched until each agent locks its final <code>adapter.safetensors</code>.
+        </div>
+      `;
+      document.getElementById("tabDev").innerHTML = html;
+    }
+
+    function renderTestTable(d) {
+      const models = d.test_models || {};
+      const modelKeys = Object.keys(models);
+      const specs = [
+        { key: "test_wmt23fix", label: "WMT23-fix (12 frontier models, 2,093 docs)", type: "ds" },
+        { key: "test_testB_strat", label: "Test B Stratified (1109 fixed test, 4,000 docs)", type: "ds" },
+        { key: "test_heldext_strat", label: "Held-Out Ext (BOUQuET + WMT25, 3,000 docs)", type: "ds" },
+        { key: "heldext_unseen", label: "↳ Unseen Generators (Grok-4.7 & GLM-5.3)", type: "sub" },
+        { key: "test_lait_strat", label: "LAIT Literary OOD (435 HT + 1,600 MT)", type: "ds" },
+        { key: "colmcat_strong", label: "COLM-cat Strong Frontier MT (100/300/600w)", type: "sub" },
+        { key: "colmcat_small", label: "COLM-cat Small / NMT (Qwen2.5, Llama3.1, NLLB)", type: "sub" },
+        { key: "test_colm18chk", label: "COLM-18 Check (1,032 docs)", type: "ds" },
+        { key: "test_wmt23_bl", label: "Held-Out WMT23 Blank-Line Flip Rate ↓", type: "flip" },
+      ];
+
+      if (!modelKeys.length) {
+        document.getElementById("tabTest").innerHTML = `<div class="note-box">Frozen test evaluations are currently running on Solar. Scores will appear here automatically as each benchmark completes.</div>`;
+        return;
+      }
+
+      const html = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Frozen Benchmark</th>
+                ${modelKeys.map(k => `<th class="num">${esc(k)}<br><span class="badge ${badgeClass(models[k].agent)}">${models[k].complete ? 'final' : 'live'}</span></th>`).join("")}
+              </tr>
+            </thead>
+            <tbody>
+              ${specs.map(s => `
+                <tr>
+                  <td style="font-weight:${s.type==='sub'?'400':'600'};color:${s.type==='sub'?'var(--muted)':'var(--ink)'}">${esc(s.label)}</td>
+                  ${modelKeys.map(k => {
+                    const m = models[k];
+                    if (s.type === "flip") {
+                      const fl = (m.flips || {})[s.key];
+                      if (!fl || fl.flip_rate == null) return `<td class="num mono" style="color:var(--faint)">pending</td>`;
+                      return `<td class="num mono"><strong>${fmtPct(fl.flip_rate)}</strong><div style="font-size:0.7rem;color:var(--faint)">Δz ${fl.mean_delta_logit >= 0 ? '+' : ''}${fmtNum(fl.mean_delta_logit, 2)}</div></td>`;
+                    }
+                    const obj = s.type === "ds" ? (m.datasets || {})[s.key] : (m.subgroups || {})[s.key];
+                    if (!obj || obj.auroc == null) return `<td class="num mono" style="color:var(--faint)">pending</td>`;
+                    const ba = obj.at_05 ? fmtPct(obj.at_05.ba) : "—";
+                    const fpr = obj.at_05 && obj.at_05.fpr != null ? fmtPct(obj.at_05.fpr) : null;
+                    return `<td class="num mono"><strong>${fmtNum(obj.auroc, 4)}</strong><div style="font-size:0.7rem;color:var(--faint)">BA ${ba}${fpr ? ' · FPR ' + fpr : ''}</div></td>`;
+                  }).join("")}
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+        <div class="note-box">
+          Cells show <strong>AUROC</strong> on top and <strong>BA@0.5 · HT FPR@0.5</strong> below.
+          Astra and Fable columns appear automatically once each agent completes its single locked <code>--sets all</code> evaluation.
+        </div>
+      `;
+      document.getElementById("tabTest").innerHTML = html;
+    }
+
+    function renderAgentsAndQueue(d) {
+      const c = d.cluster || {};
+      document.getElementById("clusterSummary").textContent =
+        `${c.name || 'Solar'} · ${c.running_count || 0} running, ${c.pending_count || 0} queued`;
+
+      document.getElementById("agentGrid").innerHTML = (d.agents || []).map(a => {
+        const dot = a.done ? "dot-emerald" : (a.color === "blue" ? "dot-blue" : "dot-amber");
+        return `
+          <div class="agent-card">
+            <div class="agent-name">${esc(a.name)}</div>
+            <div class="agent-role">${esc(a.role)}</div>
+            <div class="agent-status"><span class="dot-sm ${dot}"></span><span>${esc(a.status)}</span></div>
+          </div>
+        `;
+      }).join("");
+
+      const jobs = c.jobs || [];
+      if (!jobs.length) {
+        document.getElementById("queueWrap").innerHTML = `<div class="note-box">No active SLURM jobs on <code>nl-lab</code> right now (all submitted runs idle or finished).</div>`;
+      } else {
+        document.getElementById("queueWrap").innerHTML = `
+          <table>
+            <thead>
+              <tr><th>Job ID</th><th>Name</th><th>State</th><th class="num">Elapsed</th><th>Node / Status</th></tr>
+            </thead>
+            <tbody>
+              ${jobs.map(j => `
+                <tr>
+                  <td class="mono">${esc(j.id)}</td>
+                  <td class="mono" style="font-weight:600">${esc(j.name)}</td>
+                  <td><span class="badge ${j.state === 'R' ? 'b-fable' : 'b-evaluation'}">${j.state === 'R' ? 'RUNNING' : 'QUEUED'}</span></td>
+                  <td class="num mono">${esc(j.elapsed)}</td>
+                  <td class="mono" style="font-size:0.76rem;color:var(--muted)">${esc(j.node || j.reason)}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+      }
+    }
+
+    function renderMech(d) {
+      document.getElementById("mechGrid").innerHTML = (d.mechanistic || []).map(m => `
+        <div class="mech-card">
+          <span class="badge b-mechanistic">${esc(m.badge)}</span>
+          <div class="mech-stat mono">${esc(m.stat)}</div>
+          <div class="mech-title">${esc(m.title)}</div>
+          <div class="mech-desc">${esc(m.desc)}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderDispatches(d) {
+      const list = (d.dispatches || []).filter(item => activeTag === "ALL" || item.tag === activeTag);
+      document.getElementById("dispatchList").innerHTML = list.map(item => `
+        <article class="dispatch">
+          <div class="dispatch-meta">
+            <span class="badge ${tagClass(item.tag)}">${esc(item.tag)}</span>
+            <span class="dispatch-time mono" title="${esc(item.timestamp)}">${relTime(item.timestamp)}</span>
+          </div>
+          <h3 class="dispatch-title">${esc(item.title)}</h3>
+          <p class="dispatch-body">${esc(item.body)}</p>
+        </article>
+      `).join("") || `<div class="dispatch"><p class="dispatch-body">No dispatches matching this filter yet.</p></div>`;
+    }
+
+    function renderAll(d) {
+      latestData = d;
+      document.getElementById("syncBadge").textContent = `Updated ${relTime(d.updated_at)} · ${d.updated_human}`;
+      document.getElementById("footerMeta").textContent = `Last Solar sync: ${d.updated_at}`;
+      renderKPIs(d);
+      renderDevTable(d);
+      renderTestTable(d);
+      renderAgentsAndQueue(d);
+      renderMech(d);
+      renderDispatches(d);
+    }
+
+    async function loadData() {
+      try {
+        const resp = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const data = await resp.json();
+        renderAll(data);
+        countdown = 60;
+      } catch (e) {
+        document.getElementById("syncBadge").textContent = `Sync error (${e.message})`;
+      }
+    }
+
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const isDev = btn.dataset.tab === "dev";
+        document.getElementById("tabDev").style.display = isDev ? "" : "none";
+        document.getElementById("tabTest").style.display = isDev ? "none" : "";
+      });
+    });
+
+    document.querySelectorAll(".chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTag = btn.dataset.tag;
+        if (latestData) renderDispatches(latestData);
+      });
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", loadData);
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        const btn = document.getElementById("copyBtn");
+        btn.textContent = "Copied!";
+        setTimeout(() => (btn.textContent = "Copy share link"), 1800);
+      } catch {}
+    });
+
+    setInterval(() => {
+      countdown -= 1;
+      if (countdown <= 0) {
+        loadData();
+      } else {
+        document.getElementById("countdownPill").textContent = `Auto-refresh ${countdown}s`;
+      }
+    }, 1000);
+
+    loadData();
+  </script>
+</body>
+</html>
