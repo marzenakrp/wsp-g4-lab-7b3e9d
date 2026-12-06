@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-06T11:48:57-07:00",
-  "updated_human": "Dec 06, 2026 \u00b7 11:48 AM MST",
+  "updated_at": "2026-12-06T11:58:44-07:00",
+  "updated_human": "Dec 06, 2026 \u00b7 11:58 AM MST",
   "cluster": {
     "name": "SFU Solar (cs-venus-12)",
     "gpus": "2\u00d7 NVIDIA RTX A6000 (48 GB)",
     "running_count": 2,
-    "pending_count": 2,
+    "pending_count": 1,
     "jobs": [
       {
         "id": "510984",
@@ -13,21 +13,13 @@
         "state": "PD",
         "elapsed": "0:00",
         "node": "",
-        "reason": "(Priority)"
+        "reason": "(Resources)"
       },
       {
         "id": "510967",
         "name": "astra-ablate",
-        "state": "PD",
-        "elapsed": "0:00",
-        "node": "",
-        "reason": "(Resources)"
-      },
-      {
-        "id": "510966",
-        "name": "astra-ablate",
         "state": "R",
-        "elapsed": "4:57",
+        "elapsed": "2:58",
         "node": "cs-venus-12",
         "reason": "cs-venus-12"
       },
@@ -35,7 +27,7 @@
         "id": "510950",
         "name": "wsp-baseline",
         "state": "R",
-        "elapsed": "48:49",
+        "elapsed": "58:36",
         "node": "cs-venus-12",
         "reason": "cs-venus-12"
       }
@@ -63,7 +55,7 @@
       "name": "GPT-6.2-Astra",
       "role": "Closed-form Ridge Head + Layer-45 Causal Ablations",
       "color": "blue",
-      "status": "Running on GPU (astra-ablate, 4:57)",
+      "status": "Running on GPU (astra-ablate, 2:58)",
       "done": false
     },
     {
@@ -91,11 +83,11 @@
       "id": "base_s18",
       "label": "Original N100-G4-12B (s18)",
       "agent": "Baseline",
-      "stage": "Dev Feature Check",
+      "stage": "Official Baseline",
       "auroc": 0.8765,
       "ba05": 0.7787,
       "fpr05": 0.1204,
-      "ba_fpr05": 0.7481,
+      "ba_fpr05": 0.7548,
       "bll": 0.6925,
       "bl_flip": 0.6525
     },
@@ -267,7 +259,37 @@
     "base_s18": {
       "agent": "Baseline",
       "complete": false,
-      "datasets": {},
+      "datasets": {
+        "val_dev_4k": {
+          "auroc": 0.8737,
+          "bll": 0.7227,
+          "at_05": {
+            "ba": 0.7738,
+            "fpr": 0.1153,
+            "rec": 0.663
+          },
+          "at_val_fpr05": {
+            "ba": 0.7556
+          }
+        },
+        "val_hold_4k": {
+          "auroc": 0.8765,
+          "bll": 0.6925,
+          "at_05": {
+            "ba": 0.7787,
+            "fpr": 0.1204,
+            "rec": 0.6778
+          },
+          "at_val_fpr05": {
+            "ba": 0.7548
+          }
+        },
+        "val_dev_bl_clean": {
+          "n": 400,
+          "mean_prob": 0.1032,
+          "pred_mt_05": 0.1125
+        }
+      },
       "subgroups": {},
       "flips": {}
     }
