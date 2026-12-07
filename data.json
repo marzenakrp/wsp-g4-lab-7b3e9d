@@ -1,21 +1,12 @@
 {
-  "updated_at": "2026-12-06T20:12:05-07:00",
-  "updated_human": "Dec 06, 2026 \u00b7 08:12 PM MST",
+  "updated_at": "2026-12-06T21:12:17-07:00",
+  "updated_human": "Dec 06, 2026 \u00b7 09:12 PM MST",
   "cluster": {
     "name": "SFU Solar (cs-venus-12)",
     "gpus": "2\u00d7 NVIDIA RTX A6000 (48 GB)",
-    "running_count": 1,
+    "running_count": 0,
     "pending_count": 0,
-    "jobs": [
-      {
-        "id": "511498",
-        "name": "fable5-final",
-        "state": "R",
-        "elapsed": "26:29",
-        "node": "cs-venus-12",
-        "reason": "cs-venus-12"
-      }
-    ]
+    "jobs": []
   },
   "kpis": {
     "base_hold_auroc": 0.8719,
